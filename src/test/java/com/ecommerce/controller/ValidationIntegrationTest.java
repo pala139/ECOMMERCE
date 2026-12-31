@@ -45,10 +45,21 @@ class ValidationIntegrationTest {
     @Autowired com.ecommerce.util.JwtUtil jwt;
 
     @Test void protectedEndpointsRejectAnonymousRequests() throws Exception {
+        mvc.perform(post("/assistant/chat").contentType(MediaType.APPLICATION_JSON)
+            .content("{\"message\":\"List my orders\"}")).andExpect(status().isUnauthorized());
         mvc.perform(get("/orders")).andExpect(status().isUnauthorized());
         mvc.perform(get("/users/profile")).andExpect(status().isUnauthorized());
         mvc.perform(post("/products").contentType(MediaType.APPLICATION_JSON).content("{}"))
             .andExpect(status().isUnauthorized());
+    }
+    @Test void assistantRejectsBlankAndOversizedMessagesBeforeCallingOllama() throws Exception {
+        String token = "Bearer " + jwt.generateToken(user().getEmail());
+        mvc.perform(post("/assistant/chat").header("Authorization", token)
+            .contentType(MediaType.APPLICATION_JSON).content("{\"message\":\" \"}"))
+            .andExpect(status().isBadRequest());
+        mvc.perform(post("/assistant/chat").header("Authorization", token)
+            .contentType(MediaType.APPLICATION_JSON).content("{\"message\":\"" + "a".repeat(1001) + "\"}"))
+            .andExpect(status().isBadRequest());
     }
     @Test void invalidRegistrationReturnsBadRequest() throws Exception {
         mvc.perform(post("/auth/register").contentType(MediaType.APPLICATION_JSON).content("{}"))

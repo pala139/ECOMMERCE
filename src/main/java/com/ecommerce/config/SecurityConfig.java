@@ -46,6 +46,7 @@ public class SecurityConfig {
                     "/actuator/health", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers(HttpMethod.POST, "/products", "/categories").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/orders/*/status").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/assistant/chat").authenticated()
                 .requestMatchers("/orders", "/orders/**", "/users/**").authenticated()
                 .anyRequest().denyAll())
             .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)

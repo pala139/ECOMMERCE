@@ -29,6 +29,8 @@ services:
       CATEGORY_CACHE_ENABLED: ${CATEGORY_CACHE_ENABLED:-true}
       REDIS_HOST: redis
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:

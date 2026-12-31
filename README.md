@@ -37,6 +37,9 @@ Free services may cold-start and are subject to provider quotas. Review any usag
 
 ## API
 
+The local AI order assistant is available at authenticated `POST /assistant/chat`.
+See [local assistant setup and Postman examples](docs/local-assistant.md).
+
 | Method | Endpoint | Access |
 |---|---|---|
 | POST | /auth/register, /auth/login | Public |
