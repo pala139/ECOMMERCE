@@ -48,9 +48,9 @@ public final class OrderAssistantTools {
     }
 
     private static OrderSummary summary(OrderDTO order) {
-        return new OrderSummary(order.getId(), order.getStatus(), order.getTotalAmount());
+        return new OrderSummary(order.getId(), order.getStatus(), order.getTotalAmount(), "INR");
     }
 
-    public record OrderSummary(Long id, String status, BigDecimal totalAmount) {}
+    public record OrderSummary(Long id, String status, BigDecimal totalAmount, String currency) {}
     public record OrderLookup(String result, OrderSummary order) {}
 }

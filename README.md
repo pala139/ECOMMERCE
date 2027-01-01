@@ -24,6 +24,7 @@ docker compose up --build
 ```
 
 - API: http://localhost:8080
+- Storefront: http://localhost:3001 — [frontend setup and supported flows](frontend/README.md)
 - OpenAPI UI: http://localhost:8080/swagger-ui/index.html
 - Health: http://localhost:8080/actuator/health
 

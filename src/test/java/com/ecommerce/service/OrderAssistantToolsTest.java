@@ -22,7 +22,9 @@ class OrderAssistantToolsTest {
         order.setId(12L); order.setStatus("CONFIRMED"); order.setTotalAmount(new BigDecimal("4000.00"));
         when(orders.getOrderById(12L, "owner@example.com")).thenReturn(order);
         var tool = new OrderAssistantTools(orders, "owner@example.com");
-        assertEquals("CONFIRMED", tool.getMyOrder(12).order().status());
+        var summary = tool.getMyOrder(12).order();
+        assertEquals("CONFIRMED", summary.status());
+        assertEquals("INR", summary.currency());
         verify(orders).getOrderById(12L, "owner@example.com");
     }
 

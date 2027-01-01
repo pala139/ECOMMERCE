@@ -1,0 +1,26 @@
+{
+  "name": "apnacart-storefront",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3001",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 3001",
+    "test": "node --test src/lib/*.test.js",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src tests *.js *.json index.html"
+  },
+  "dependencies": {
+    "lucide-react": "1.98.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@vitejs/plugin-react": "6.4.0",
+    "prettier": "3.10.3",
+    "vite": "8.4.6"
+  }
+}

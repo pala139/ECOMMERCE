@@ -71,7 +71,8 @@ class ValidationIntegrationTest {
         mvc.perform(post("/products").header("Authorization",token)
             .contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isForbidden());
         mvc.perform(get("/users/profile").header("Authorization",token))
-            .andExpect(status().isOk()).andExpect(jsonPath("$.password").doesNotExist());
+            .andExpect(status().isOk()).andExpect(jsonPath("$.password").doesNotExist())
+            .andExpect(jsonPath("$.role").value("CUSTOMER"));
         User owner = user();
         var order = service.createOrder(owner.getEmail(),"key",request(product(1).getId(),1));
         mvc.perform(get("/orders/"+order.getId()).header("Authorization",token)).andExpect(status().isNotFound());
@@ -82,6 +83,8 @@ class ValidationIntegrationTest {
     @Test void adminCanCreateCategoryAndValidationWorks() throws Exception {
         User admin = user(); admin.setRole(Role.ADMIN); users.save(admin);
         String token = "Bearer " + jwt.generateToken(admin.getEmail());
+        mvc.perform(get("/users/profile").header("Authorization", token))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.role").value("ADMIN"));
         mvc.perform(post("/categories").header("Authorization",token)
             .contentType(MediaType.APPLICATION_JSON).content("{\"name\":\"Books\"}"))
             .andExpect(status().isCreated());

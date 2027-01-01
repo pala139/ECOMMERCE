@@ -80,7 +80,7 @@ creates fresh `OrderAssistantTools` for that request. The tools expose no email 
 user-ID parameter and call the existing owner-scoped `OrderService` methods.
 Even an admin can only inspect their own orders through this assistant.
 
-Only order IDs, statuses and totals reach the model. No address, password, JWT or
+Only order IDs, statuses, totals and their INR currency reach the model. No address, password, JWT or
 email is included in tool output. No SQL or write operations are exposed.
 Prompts and provider response bodies are not logged by application code.
 
