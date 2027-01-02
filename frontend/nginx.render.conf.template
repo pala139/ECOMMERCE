@@ -5,6 +5,12 @@ map $http_origin $origin_host {
     ~^https://(?<api_origin_host>[^/]+)$ $api_origin_host;
 }
 
+# A sleeping free-tier backend must not be passively marked unavailable
+# across subsequent requests after a cold-start timeout.
+upstream apnacart_backend {
+    server ${BACKEND_HOST}:443 max_fails=0;
+}
+
 server {
     listen ${PORT};
     server_name _;
@@ -20,7 +26,7 @@ server {
         # Don't bypass the API's origin restrictions for other websites.
         if ($origin_host != $host) { return 403; }
 
-        proxy_pass https://${BACKEND_HOST}/;
+        proxy_pass https://apnacart_backend/;
         proxy_ssl_server_name on;
         proxy_ssl_name ${BACKEND_HOST};
         proxy_ssl_verify on;
